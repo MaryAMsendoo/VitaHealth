@@ -20,7 +20,7 @@ export default function About() {
         </div>
 
         {/* TEXT */}
-        <div data-aos="fade-left">
+        <div data-aos="fade-left" className="flex flex-col justify-center">
 
           <h2 className="text-3xl md:text-4xl font-bold mb-6 text-black">
             About VitaHealth

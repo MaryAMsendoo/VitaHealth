@@ -51,7 +51,7 @@ export default function Team() {
 >
   <div className="overflow-hidden rounded-full w-32 h-32 mx-auto mb-4 bg-purple-50 flex items-center justify-center">
     <Image 
-      src="/images1/lab.jpg" 
+      src="/images1/d2.jpg" 
       alt="Diagnostic Centers" 
       width={128}
       height={128}
