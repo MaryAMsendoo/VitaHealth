@@ -135,7 +135,7 @@ export default function BookConsultation() {
         </div>
         <div className="flex gap-3">
           <Link
-            href="/dashboard/appointments"
+            href="/dashboard/notifications"
             className="bg-[#2E37A4] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-blue-700 transition-colors"
           >
             <Plus className="w-4 h-4" />

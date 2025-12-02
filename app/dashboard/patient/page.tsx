@@ -162,7 +162,7 @@ export default function PatientDashboard() {
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-bold text-gray-900">Upcoming Appointments</h2>
               <Link 
-                href="/dashboard/appointments"
+                href="/dashboard/notifications"
                 className="text-blue-600 text-sm font-medium hover:underline"
               >
                 View all

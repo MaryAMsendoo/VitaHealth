@@ -54,7 +54,7 @@ export default function DiagnosticsPage() {
       address: 'Beside St. Joseph Catholic Church wadata, Makurdi',
       rating: 4.8,
       reviews: 124,
-      image: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+      image: '/images1/d1.jpg',
       services: ['MRI', 'CT Scan', 'X-Ray', 'Blood Tests', 'Ultrasound'],
       operatingHours: {
         open: '07:00',
@@ -68,7 +68,7 @@ export default function DiagnosticsPage() {
       address: '456 Radiology Street, Downtown',
       rating: 4.6,
       reviews: 89,
-      image: 'https://images.unsplash.com/photo-1564325724739-bae0bd08762c?auto=format&fit=crop&w=1200&q=80',
+      image: '/images1/d2.jpg',
       services: ['MRI', 'CT Scan', 'Mammography', 'Bone Density'],
       operatingHours: {
         open: '08:00',
@@ -82,7 +82,7 @@ export default function DiagnosticsPage() {
       address: '789 Wellness Blvd, Suburban Area',
       rating: 4.9,
       reviews: 203,
-      image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
+      image: '/images1/d3.jpg',
       services: ['Blood Tests', 'Urine Analysis', 'Thyroid Panel', 'Vitamin Tests'],
       operatingHours: {
         open: '06:00',
@@ -96,7 +96,7 @@ export default function DiagnosticsPage() {
       address: '321 Heart Care Lane, Medical Complex',
       rating: 4.7,
       reviews: 67,
-      image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+      image: '/images1/d4.jpg',
       services: ['ECG', '2D Echo', 'TMT', 'Holter Monitoring'],
       operatingHours: {
         open: '07:30',
@@ -110,7 +110,7 @@ export default function DiagnosticsPage() {
       address: '654 Scan Avenue, Tech Park',
       rating: 4.5,
       reviews: 156,
-      image: 'https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+      image: '/images1/d7.jpg',
       services: ['MRI', 'CT Scan', 'PET Scan', 'Ultrasound', 'X-Ray'],
       operatingHours: {
         open: '07:00',
@@ -124,7 +124,7 @@ export default function DiagnosticsPage() {
       address: '987 Test Street, Central Business District',
       rating: 4.4,
       reviews: 98,
-      image: 'https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80',
+      image: '/images1/d6.jpg',
       services: ['Blood Tests', 'Pathology', 'Genetic Testing', 'Allergy Tests'],
       operatingHours: {
         open: '06:30',

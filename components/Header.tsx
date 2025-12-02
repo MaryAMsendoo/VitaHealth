@@ -86,9 +86,9 @@ export default function Header() {
           <div className="flex items-center space-x-4">
             <Link 
               href="/signin"
-              className="hidden lg:inline-block bg-gradient-to-r from-blue-700 to-blue-800 text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 font-semibold hover:scale-105"
+              className="bg-gradient-to-r from-blue-700 to-blue-800 md:text-sm text-xs text-white md:px-6 py-1.5 px-3.5 md:py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 font-semibold hover:scale-105"
             >
-              Book Appointment
+              Dashboard
             </Link>
 
             {/* MOBILE MENU BUTTON */}
