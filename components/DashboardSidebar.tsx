@@ -82,6 +82,7 @@ export default function DashboardSidebar({ isOpen, onClose, user }: DashboardSid
 
       {/* User Info */}
       <div className="flex items-center gap-3 p-3 mb-4">
+        <Link href="/dashboard/profile" onClick={onClose}>
         <Image
           src={`https://ui-avatars.com/api/?name=${user?.name || 'User'}&background=0D9488&color=fff`}
           alt={user?.name || 'User'}
@@ -93,6 +94,7 @@ export default function DashboardSidebar({ isOpen, onClose, user }: DashboardSid
           <div className="font-semibold text-gray-900">{user?.name}</div>
           <div className="text-sm text-gray-500 capitalize">{user?.role}</div>
         </div>
+        </Link>
       </div>
 
       {/* Navigation */}

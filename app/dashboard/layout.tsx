@@ -1,4 +1,4 @@
-// app/dashboard/layout.tsx
+// app/dashboard/layout.tsx - UPDATE THIS FILE
 'use client'
 
 import DashboardHeader from '@/components/DashboardHeader'
@@ -20,12 +20,26 @@ export default function DashboardLayout({
     if (!isLoading && !user) {
       router.push('/signin')
     }
+    
+    // Add this: Redirect based on role when user is logged in
+    if (user) {
+      const currentPath = window.location.pathname
+      
+      if (user.role === 'doctor' && !currentPath.startsWith('/dashboard/doctor')) {
+        router.push('/dashboard/doctor')
+      } else if (user.role === 'patient' && !currentPath.startsWith('/dashboard/patient')) {
+        router.push('/dashboard/patient')
+      }
+    }
   }, [user, isLoading, router])
 
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="text-lg">Loading...</div>
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-[#2E37A4] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
       </div>
     )
   }
