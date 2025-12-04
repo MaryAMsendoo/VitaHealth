@@ -61,25 +61,25 @@ export default function TwoStepVerification() {
 
   return (
     <div className="bg-gray-50 flex flex-col items-center justify-center min-h-screen p-4">
-      
+
       {/* Logo */}
       <div className="flex items-center justify-center w-40 h-40 mx-auto">
-        <Image 
-              src="/logo.png"
-          alt="VitaHealth Logo" 
+        <Image
+          src="/logo.png"
+          alt="VitaHealth Logo"
           width={160}
           height={160}
           className="object-contain"
         />
       </div>
-      
+
       <div className="grid md:grid-cols-2 gap-10 px-[2%] md:px-[8%] pb-[3%] max-w-7xl w-full">
 
         {/* Left Illustration */}
         <div className="flex flex-col justify-center p-10">
           <div className="relative w-full max-w-md">
-            <Image 
-              src="/images1/amico.png" 
+            <Image
+              src="/images1/amico.png"
               alt="Two Step Verification"
               width={400}
               height={400}
@@ -97,7 +97,7 @@ export default function TwoStepVerification() {
             </h1>
 
             <p className="text-gray-500 text-sm text-center mb-6">
-              Please enter the OTP received to confirm your account.  
+              Please enter the OTP received to confirm your account.
               A code has been sent to ******doe@example.com
             </p>
 
@@ -142,7 +142,7 @@ export default function TwoStepVerification() {
               </div>
 
               {/* Submit */}
-              <button 
+              <button
                 type="submit"
                 className="w-full block text-center bg-[#2E37A4] text-white py-3 rounded-lg 
                            font-medium hover:bg-indigo-700 transition duration-200 mb-4"
