@@ -8,7 +8,7 @@ export default function Success() {
       {/* Logo */}
       <div className="flex items-center justify-center w-40 h-40 mx-auto">
         <Image 
-              src="/logo.png"
+          src="/images1/Logo.png" 
           alt="VitaHealth Logo" 
           width={160}
           height={160}
