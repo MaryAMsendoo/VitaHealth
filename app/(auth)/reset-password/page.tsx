@@ -42,7 +42,7 @@ export default function ResetPassword() {
       {/* Logo */}
       <div className="flex items-center justify-center w-40 h-40 mx-auto">
         <Image 
-          src="/images1/Logo.png"
+              src="/logo.png"
           alt="VitaHealth Logo"
           width={160}
           height={160}

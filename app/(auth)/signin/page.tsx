@@ -129,7 +129,7 @@ export default function SignIn() {
         <div className="flex flex-col justify-center items-center bg-gradient-to-br from-indigo-100 to-purple-50 rounded-2xl p-10">
           <div className="relative w-full max-w-md">
             <Image
-              src="/images1/rafiki.png"
+              src="/logo.png"
               alt="Login Illustration"
               width={400}
               height={400}
