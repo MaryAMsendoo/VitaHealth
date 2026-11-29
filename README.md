@@ -2,7 +2,7 @@
 
 A telemedicine platform that connects patients with trusted doctors. Patients book consultations, manage prescriptions and get help from an AI health assistant. Doctors get their own dashboard for appointments, patients and diagnoses.
 
-**Live demo:** https://medi-connect-peach.vercel.app
+**Live demo:** https://vita-health-three.vercel.app
 
 ## Features
 
