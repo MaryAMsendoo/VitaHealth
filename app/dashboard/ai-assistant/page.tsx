@@ -190,80 +190,32 @@ Seek Immediate Medical Care For:
         }
       }
 
-      // If not in our knowledge base, use Mistral AI with conversation context
-      const apiKey = process.env.NEXT_PUBLIC_MISTRAL_API_KEY;
+      // If not in our knowledge base, ask the AI through our own server route
+      // (app/api/ai-assistant), which keeps the Mistral API key off the browser.
+      // Send the last 4 exchanges for context, plus the current question.
+      const aiMessages = messages.slice(-8).filter(msg => msg.content).map(msg => ({
+        role: msg.type === 'user' ? 'user' : 'assistant',
+        content: msg.content.slice(0, 2000)
+      }));
+      aiMessages.push({ role: 'user', content: question.slice(0, 2000) });
 
-      if (!apiKey) {
-        // Fallback to enhanced local responses
+      const response = await fetch('/api/ai-assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: aiMessages })
+      });
+
+      if (response.status === 503) {
+        // AI not configured on the server: use enhanced local responses
         return getEnhancedMedicalResponse(question, conversationContext);
       }
 
-      // Prepare conversation history for the AI
-      const aiMessages = [
-        {
-          role: 'system',
-          content: `You are a medical information assistant that ONLY answers health-related questions.
-
-STRICT RULES:
-1. ONLY answer questions about: health, medicine, symptoms, diseases, medications, wellness, fitness, nutrition, mental health, medical conditions
-2. If question is NOT health-related, respond: "I specialize in health and medical information only. Please ask health-related questions."
-3. Use simple, clean text without markdown
-4. Use bullet points with • instead of numbered lists
-5. Keep responses concise and practical
-6. Do not add repetitive disclaimers
-7. Never use asterisks, hashes, or markdown symbols
-8. MAINTAIN CONVERSATION CONTEXT - understand follow-up questions based on previous messages
-
-HEALTH-RELATED TOPICS ONLY:
-• Symptoms and illnesses
-• Medications and treatments  
-• Preventive care
-• Mental health
-• Nutrition and diet
-• Exercise and fitness
-• Medical conditions
-• First aid and emergencies
-• Wellness and lifestyle
-
-For any other topics, politely decline.`
-        }
-      ];
-
-      // Add conversation history (last 4 exchanges for context)
-      const historyMessages = messages.slice(-8); // Last 4 exchanges
-      historyMessages.forEach(msg => {
-        aiMessages.push({
-          role: msg.type === 'user' ? 'user' : 'assistant',
-          content: msg.content
-        });
-      });
-
-      // Add current question
-      aiMessages.push({
-        role: 'user',
-        content: question
-      });
-
-      const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: 'mistral-medium',
-          messages: aiMessages,
-          max_tokens: 500,
-          temperature: 0.3,
-        })
-      });
-
       if (!response.ok) {
-        throw new Error(`Mistral API error: ${response.status}`);
+        throw new Error(`AI assistant error: ${response.status}`);
       }
 
       const data = await response.json();
-      let aiResponse = data.choices[0]?.message?.content ||
+      let aiResponse = data.content ||
         "I'd like to help with your health question. For personalized medical advice, please consult a healthcare professional.";
 
       // Clean up the response - remove markdown and redundant text

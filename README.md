@@ -35,8 +35,10 @@ npm install
 Create a `.env.local` file for the AI assistant:
 
 ```env
-NEXT_PUBLIC_MISTRAL_API_KEY=<your Mistral API key>
+MISTRAL_API_KEY=<your Mistral API key>
 ```
+
+The key is only read on the server, in `app/api/ai-assistant/route.ts`, so it is never sent to the browser. If it isn't set, the assistant falls back to its built-in answers.
 
 Then start it:
 
